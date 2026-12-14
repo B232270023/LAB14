@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\newtech\Documents\ChatGPT\Turshilt\lab14-ai-qa\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\newtech\Documents\ChatGPT\Turshilt\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+tests_ai/test_validators.py::test_email_specification[valid-short-address] PASSED [  6%]
+tests_ai/test_validators.py::test_email_specification[valid-multiple-labels] PASSED [ 12%]
+tests_ai/test_validators.py::test_email_specification[no-at] PASSED      [ 18%]
+tests_ai/test_validators.py::test_email_specification[multiple-at] PASSED [ 25%]
+tests_ai/test_validators.py::test_email_specification[no-domain-dot] PASSED [ 31%]
+tests_ai/test_validators.py::test_email_specification[dot-only-in-local-part] PASSED [ 37%]
+tests_ai/test_validators.py::test_email_specification[empty-local-part] PASSED [ 43%]
+tests_ai/test_validators.py::test_email_specification[blocked-domain] PASSED [ 50%]
+tests_ai/test_validators.py::test_email_specification[different-domain] PASSED [ 56%]
+tests_ai/test_validators.py::test_password_specification[empty] PASSED   [ 62%]
+tests_ai/test_validators.py::test_password_specification[seven-characters] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_specification[eight-letters] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_specification[eight-digits] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_specification[neither-letter-nor-digit] PASSED [ 87%]
+tests_ai/test_validators.py::test_password_specification[eight-letter-and-digit] PASSED [ 93%]
+tests_ai/test_validators.py::test_password_specification[longer-letter-and-digit] PASSED [100%]
+
+============================= 16 passed in 0.04s ==============================
