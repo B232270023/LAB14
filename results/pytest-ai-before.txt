@@ -1,0 +1,127 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\newtech\Documents\ChatGPT\Turshilt\lab14-ai-qa\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\newtech\Documents\ChatGPT\Turshilt\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 16 items
+
+tests_ai/test_validators.py::test_email_specification[valid-short-address] PASSED [  6%]
+tests_ai/test_validators.py::test_email_specification[valid-multiple-labels] PASSED [ 12%]
+tests_ai/test_validators.py::test_email_specification[no-at] PASSED      [ 18%]
+tests_ai/test_validators.py::test_email_specification[multiple-at] FAILED [ 25%]
+tests_ai/test_validators.py::test_email_specification[no-domain-dot] FAILED [ 31%]
+tests_ai/test_validators.py::test_email_specification[dot-only-in-local-part] FAILED [ 37%]
+tests_ai/test_validators.py::test_email_specification[empty-local-part] FAILED [ 43%]
+tests_ai/test_validators.py::test_email_specification[blocked-domain] PASSED [ 50%]
+tests_ai/test_validators.py::test_email_specification[different-domain] PASSED [ 56%]
+tests_ai/test_validators.py::test_password_specification[empty] PASSED   [ 62%]
+tests_ai/test_validators.py::test_password_specification[seven-characters] PASSED [ 68%]
+tests_ai/test_validators.py::test_password_specification[eight-letters] PASSED [ 75%]
+tests_ai/test_validators.py::test_password_specification[eight-digits] PASSED [ 81%]
+tests_ai/test_validators.py::test_password_specification[neither-letter-nor-digit] PASSED [ 87%]
+tests_ai/test_validators.py::test_password_specification[eight-letter-and-digit] PASSED [ 93%]
+tests_ai/test_validators.py::test_password_specification[longer-letter-and-digit] PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_email_specification[multiple-at] ____________________
+
+email = 'a@@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-short-address"),
+            pytest.param("qa@sub.example.org", True, id="valid-multiple-labels"),
+            pytest.param("a.example.org", False, id="no-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="no-domain-dot"),
+            pytest.param("a.b@c", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@not-test.com", True, id="different-domain"),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai\test_validators.py:21: AssertionError
+___________________ test_email_specification[no-domain-dot] ___________________
+
+email = 'a@b', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-short-address"),
+            pytest.param("qa@sub.example.org", True, id="valid-multiple-labels"),
+            pytest.param("a.example.org", False, id="no-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="no-domain-dot"),
+            pytest.param("a.b@c", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@not-test.com", True, id="different-domain"),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b')
+
+tests_ai\test_validators.py:21: AssertionError
+______________ test_email_specification[dot-only-in-local-part] _______________
+
+email = 'a.b@c', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-short-address"),
+            pytest.param("qa@sub.example.org", True, id="valid-multiple-labels"),
+            pytest.param("a.example.org", False, id="no-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="no-domain-dot"),
+            pytest.param("a.b@c", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@not-test.com", True, id="different-domain"),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@c')
+
+tests_ai\test_validators.py:21: AssertionError
+_________________ test_email_specification[empty-local-part] __________________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="valid-short-address"),
+            pytest.param("qa@sub.example.org", True, id="valid-multiple-labels"),
+            pytest.param("a.example.org", False, id="no-at"),
+            pytest.param("a@@b.co", False, id="multiple-at"),
+            pytest.param("a@b", False, id="no-domain-dot"),
+            pytest.param("a.b@c", False, id="dot-only-in-local-part"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            pytest.param("a@not-test.com", True, id="different-domain"),
+        ],
+    )
+    def test_email_specification(email, expected):
+>       assert is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai\test_validators.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_email_specification[multiple-at] - A...
+FAILED tests_ai/test_validators.py::test_email_specification[no-domain-dot]
+FAILED tests_ai/test_validators.py::test_email_specification[dot-only-in-local-part]
+FAILED tests_ai/test_validators.py::test_email_specification[empty-local-part]
+======================== 4 failed, 12 passed in 0.17s =========================
