@@ -1,75 +1,63 @@
-"""Check the synthetic users CSV supplied as the first argument."""
-
-import argparse
+#!/usr/bin/env python3
 import csv
 import re
+import sys
 from collections import defaultdict
 
-FIELDS = ("name", "email", "age", "country", "role")
-EXPECTED_ROWS = 20
-EMAIL = re.compile(r"[^\s@,;]+@[^\s@,;.]+(?:\.[^\s@,;.]+)+")
+COLUMNS = ["name", "email", "age", "country", "role"]
+EXPECTED_ROWS = 20  
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
 
 
-def check_data(path):
-    problems = []
-    email_rows = defaultdict(list)
-    count = 0
+def check(path):
+    problems = [] 
 
-    with open(path, encoding="utf-8-sig", newline="") as file:
-        reader = csv.DictReader(file)
-        if tuple(reader.fieldnames or ()) != FIELDS:
-            return 0, ["Мөр 1: CSV-ийн толгой name,email,age,country,role байх ёстой"]
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        missing = [c for c in COLUMNS if c not in (reader.fieldnames or [])]
+        if missing:
+            print(f"Алдаа: дутуу багана: {', '.join(missing)}")
+            return 1
+        rows = [(n, r) for n, r in enumerate(reader, start=2)]
 
-        for row in reader:
-            line = reader.line_num
-            count += 1
-            if None in row:
-                problems.append(f"Мөр {line}: илүү багана байна")
-            values = {field: (row[field] or "").strip() for field in FIELDS}
-            for field, value in values.items():
-                if not value:
-                    problems.append(f"Мөр {line}: {field} хоосон")
+    print(f"Мөрийн тоо: {len(rows)} (толгойгүй)")
+    if len(rows) != EXPECTED_ROWS:
+        problems.append((1, f"мөрийн тоо {len(rows)} — {EXPECTED_ROWS} байх ёстой"))
 
-            email = values["email"]
-            if email:
-                if not EMAIL.fullmatch(email):
-                    problems.append(f"Мөр {line}: и-мэйлийн формат буруу ({email})")
-                email_rows[email.casefold()].append(line)
+    emails = defaultdict(list)
+    for n, r in rows:
+        for c in COLUMNS:
+            v = r.get(c)
+            if v is None or v.strip() == "":
+                problems.append((n, f"{c} хоосон"))
 
-            age = values["age"]
-            if age:
-                try:
-                    number = int(age)
-                except ValueError:
-                    problems.append(f"Мөр {line}: age={age} бүхэл тоо байх ёстой")
-                else:
-                    if not 0 < number < 120:
-                        problems.append(f"Мөр {line}: age={age} зөв мужаас гадуур")
+        email = (r.get("email") or "").strip()
+        if email:
+            if not EMAIL_RE.match(email):
+                problems.append((n, f"email={email} — формат буруу"))
+            emails[email.lower()].append(n)
 
-    if count != EXPECTED_ROWS:
-        problems.append(f"Мөрийн тоо: {EXPECTED_ROWS} байх ёстой, {count} байна")
-    for email, lines in email_rows.items():
-        if len(lines) > 1:
-            locations = ", ".join(map(str, lines))
-            problems.append(f"Мөр {locations}: {email} давхардсан")
-    return count, problems
+        age = (r.get("age") or "").strip()
+        if age:
+            try:
+                a = int(age)
+                if not (0 < a < 120):
+                    problems.append((n, f"age={a} — мужаас гадуур"))
+            except ValueError:
+                problems.append((n, f"age={age} — тоо биш"))
 
+    for email, ns in emails.items():
+        if len(ns) > 1:
+            problems.append((ns[0], f"Мөр {', '.join(map(str, ns))}: {email} давхардсан"))
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("csv_file")
-    args = parser.parse_args()
-    try:
-        count, problems = check_data(args.csv_file)
-    except (OSError, UnicodeError, csv.Error) as error:
-        parser.exit(2, f"CSV уншихад алдаа гарлаа: {error}\n")
-    print(f"Файл: {args.csv_file}")
-    print(f"Өгөгдлийн мөр: {count}")
-    for problem in problems:
-        print(problem)
-    print(f"Нийт асуудал: {len(problems)}")
-    return int(bool(problems))
+    for n, msg in sorted(problems, key=lambda p: p[0]):
+        print(msg if msg.startswith("Мөр ") else f"Мөр {n}: {msg}")
+
+    print(f"\nДүн: {len(problems)} асуудал олдлоо." if problems else "\nДүн: асуудал олдсонгүй.")
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    if len(sys.argv) != 2:
+        sys.exit("Хэрэглээ: python3 check_data.py users.csv")
+    sys.exit(check(sys.argv[1]))
