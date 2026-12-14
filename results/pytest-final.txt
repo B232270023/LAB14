@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\newtech\Documents\ChatGPT\Turshilt\lab14-ai-qa\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\newtech\Documents\ChatGPT\Turshilt\lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 30 items
+
+tests_ai/test_validators.py::test_email_specification[valid-short-address] PASSED [  3%]
+tests_ai/test_validators.py::test_email_specification[valid-multiple-labels] PASSED [  6%]
+tests_ai/test_validators.py::test_email_specification[no-at] PASSED      [ 10%]
+tests_ai/test_validators.py::test_email_specification[multiple-at] PASSED [ 13%]
+tests_ai/test_validators.py::test_email_specification[no-domain-dot] PASSED [ 16%]
+tests_ai/test_validators.py::test_email_specification[dot-only-in-local-part] PASSED [ 20%]
+tests_ai/test_validators.py::test_email_specification[empty-local-part] PASSED [ 23%]
+tests_ai/test_validators.py::test_email_specification[blocked-domain] PASSED [ 26%]
+tests_ai/test_validators.py::test_email_specification[different-domain] PASSED [ 30%]
+tests_ai/test_validators.py::test_password_specification[empty] PASSED   [ 33%]
+tests_ai/test_validators.py::test_password_specification[seven-characters] PASSED [ 36%]
+tests_ai/test_validators.py::test_password_specification[eight-letters] PASSED [ 40%]
+tests_ai/test_validators.py::test_password_specification[eight-digits] PASSED [ 43%]
+tests_ai/test_validators.py::test_password_specification[neither-letter-nor-digit] PASSED [ 46%]
+tests_ai/test_validators.py::test_password_specification[eight-letter-and-digit] PASSED [ 50%]
+tests_ai/test_validators.py::test_password_specification[longer-letter-and-digit] PASSED [ 53%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 56%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 60%]
+test_check_staff.py::test_u2_reused_id_flags_later_person PASSED         [ 63%]
+test_check_staff.py::test_completeness_finds_blank_required_and_optional_placeholders PASSED [ 66%]
+test_check_staff.py::test_completeness_allows_blank_optional_fields PASSED [ 70%]
+test_check_staff.py::test_validity_flags_formats_and_future_hire PASSED  [ 73%]
+test_check_staff.py::test_validity_accepts_date_boundary_leading_zero_and_cyrillic_room PASSED [ 76%]
+test_check_staff.py::test_consistency_flags_mixed_script_spaces_and_noncanonical_categories PASSED [ 80%]
+test_check_staff.py::test_consistency_accepts_cyrillic_and_canonical_categories PASSED [ 83%]
+test_check_staff.py::test_accuracy_flags_unknown_id_and_wrong_name_separately PASSED [ 86%]
+test_check_staff.py::test_accuracy_accepts_exact_reference_match PASSED  [ 90%]
+test_check_staff.py::test_timeliness_flags_day_before_cutoff_only PASSED [ 93%]
+test_check_staff.py::test_timeliness_accepts_cutoff_and_leaves_invalid_date_to_validity PASSED [ 96%]
+test_check_staff.py::test_k_anonymity_reports_only_singleton_combinations PASSED [100%]
+
+============================= 30 passed in 0.07s ==============================
