@@ -1,20 +1,9 @@
 name,email,age,country,role
-Зохиомол Ангараг,lab14-user-01@example.test,120,MN,viewer
-Зохиомол Бадрал,lab14-user-01@example.test,119,JP,editor
-Зохиомол Вансар,lab14-user-03_example.test,22,KZ,admin
-,lab14-user-04@example.test,32,KR,viewer
-Зохиомол Дөлгөөн,lab14-user-05@example.test,27,CA,editor
-Зохиомол Ендэр,lab14-user-06@example.test,19,MN,admin
-Зохиомол Жаргалт,lab14-user-07@example.test,45,JP,viewer
-Зохиомол Зоригт,lab14-user-08@example.test,52,KZ,editor
-Зохиомол Илдэс,lab14-user-09@example.test,67,KR,admin
-Зохиомол Кадар,lab14-user-10@example.test,38,CA,viewer
-Зохиомол Лумир,lab14-user-11@example.test,29,MN,editor
-Зохиомол Мандал,lab14-user-12@example.test,25,JP,admin
-Зохиомол Нарант,lab14-user-13@example.test,91,KZ,viewer
-Зохиомол Оргил,lab14-user-14@example.test,47,KR,editor
-Зохиомол Пүүдэр,lab14-user-15@example.test,66,CA,admin
-Зохиомол Раяр,lab14-user-16@example.test,21,MN,viewer
-Зохиомол Саргил,lab14-user-17@example.test,31,JP,editor
-Зохиомол Тэнгис,lab14-user-18@example.test,74,KZ,admin
-Зохиомол Ургал,lab14-user-19@example.test,53,KR,viewer
+Bat Bold,bat@example.com,25,Mongolia,admin
+Sara Lee,sara@example.com,200,USA,user
+Tuya Dorj,tuya@example,31,Mongolia,user
+Ganaa Pur,,28,Japan,user
+Davaa Sukh,davaa@example.com,40,Mongolia,editor
+Nomin E,davaa@example.com,35,Korea,user
+Oyun Ch,oyun@example.com,abc,Mongolia,user
+,anu@example.com,22,Mongolia,user
